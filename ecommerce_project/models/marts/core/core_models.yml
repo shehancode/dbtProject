@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: fact_orders
+    description: "Fact table containing order-level sales transactions"
+
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+
+      - name: customer_id
+        tests:
+          - not_null
+
+      - name: revenue
+        tests:
+          - not_null
+
+  - name: dim_customer
+    description: "Customer dimension table"
+
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
